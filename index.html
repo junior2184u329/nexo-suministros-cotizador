@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexo Suministros | Cotizador de Pedidos por Volumen</title>
+  <meta name="description" content="Cotiza suministros de oficina y estudio en segundos con descuentos automáticos por volumen." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior de aviso conceptual -->
+  <div class="concept-banner" role="note">
+    Proyecto Conceptual · Muestra de Portafolio (Diseño UI + Desarrollo Frontend)
+  </div>
+
+  <!-- Navegación -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="brand" aria-label="Inicio Nexo Suministros">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="link-box link-cobalt"></span>
+          <span class="link-box link-amber"></span>
+        </span>
+        <span class="brand-text">
+          <strong>Nexo Suministros</strong>
+          <small>Oficina &amp; Estudio sin pausas</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#cotizador">Cotizador</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#como-funciona">Cómo funciona</a>
+      </nav>
+
+      <a href="#cotizador" class="btn btn-amber btn-sm">Cotizar ahora</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge-pill">Abastecimiento B2B &amp; Universitario</span>
+          <h1>Tu oficina equipada en menos de <span>2 horas</span>, sin cotizaciones eternas.</h1>
+          <p class="hero-lead">
+            Selecciona tus insumos, calcula descuentos automáticos por volumen en tiempo real y genera tu orden lista para enviar por WhatsApp en un clic.
+          </p>
+          <div class="hero-actions">
+            <a href="#cotizador" class="btn btn-amber">Calcular pedido ahora ➔</a>
+            <a href="#beneficios" class="btn btn-outline-light">Ver reglas de descuento</a>
+          </div>
+          <ul class="hero-metrics" aria-label="Ventajas principales">
+            <li><strong>5% OFF</strong> desde $50</li>
+            <li><strong>10% OFF</strong> desde $120</li>
+            <li><strong>Envío gratis</strong> desde $30</li>
+          </ul>
+        </div>
+
+        <div class="hero-card" aria-label="Vista rápida de ahorro">
+          <div class="hero-card-header">
+            <span>Ejemplo de Pack Corporativo</span>
+            <span class="tag-saving">Ahorro activo</span>
+          </div>
+          <ul class="sample-list">
+            <li><span>4× Resma Papel Bond A4 (75g)</span><strong>$19.60</strong></li>
+            <li><span>2× Caja Bolígrafos Negros (12u)</span><strong>$7.00</strong></li>
+            <li><span>1× Combo Teclado + Mouse Pro</span><strong>$24.99</strong></li>
+          </ul>
+          <div class="sample-summary">
+            <div><span>Subtotal</span><span>$51.59</span></div>
+            <div class="discount-row"><span>Descuento volumen (5%)</span><span>-$2.58</span></div>
+            <div class="discount-row"><span>Envío local</span><span>GRATIS</span></div>
+            <div class="total-row"><span>Total estimado</span><strong>$49.01</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Cotizador Interactivo -->
+    <section id="cotizador" class="section-cotizador">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Herramienta Interactiva</span>
+          <h2>Cotizador de Pedidos por Volumen</h2>
+          <p>Ajusta las cantidades o filtra por categoría. El sistema aplica automáticamente descuentos escalonados y envío sin costo.</p>
+        </div>
+
+        <!-- Filtros y controles -->
+        <div class="toolbar">
+          <div class="filter-group" role="tablist" aria-label="Filtrar catálogo">
+            <button type="button" class="filter-btn active" data-category="todos">Todos (6)</button>
+            <button type="button" class="filter-btn" data-category="papeleria">Papelería</button>
+            <button type="button" class="filter-btn" data-category="tecnologia">Tecnología</button>
+            <button type="button" class="filter-btn" data-category="estudio">Estudio</button>
+          </div>
+          <div class="preset-group">
+            <button type="button" id="btn-preset-office" class="btn-link">Cargar Pack Oficina</button>
+            <button type="button" id="btn-reset" class="btn-link danger">Limpiar todo</button>
+          </div>
+        </div>
+
+        <div class="quoter-layout">
+          <!-- Lista de productos -->
+          <div id="product-grid" class="product-grid" aria-live="polite">
+            <!-- Renderizado dinámico desde app.js -->
+          </div>
+
+          <!-- Panel de Resumen Sticky -->
+          <aside class="summary-panel" aria-label="Resumen de cotización">
+            <div class="summary-top">
+              <h3>Resumen de tu Pedido</h3>
+              <span id="items-count" class="count-badge">0 ítems</span>
+            </div>
+
+            <!-- Barra de progreso hacia envío gratis / descuento -->
+            <div class="progress-box">
+              <p id="promo-hint" class="promo-hint">Agrega <strong>$30.00</strong> para desbloquear envío gratis.</p>
+              <div class="progress-track" aria-hidden="true">
+                <div id="promo-bar" class="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div id="selected-items-list" class="selected-list">
+              <p class="empty-msg">Aún no has seleccionado productos. Usa los botones <strong>+</strong> para armar tu cotización.</p>
+            </div>
+
+            <div class="totals-box">
+              <div class="calc-row">
+                <span>Subtotal bruto</span>
+                <span id="subtotal-val">$0.00</span>
+              </div>
+              <div class="calc-row discount">
+                <span id="discount-label">Descuento por volumen (0%)</span>
+                <span id="discount-val">-$0.00</span>
+              </div>
+              <div class="calc-row">
+                <span>Envío estándar</span>
+                <span id="shipping-val">$0.00</span>
+              </div>
+              <div class="calc-row grand-total">
+                <span>Total estimado</span>
+                <strong id="total-val">$0.00</strong>
+              </div>
+            </div>
+
+            <!-- Campo opcional de cliente -->
+            <div class="client-field">
+              <label for="client-name">Empresa o nombre (opcional)</label>
+              <input type="text" id="client-name" placeholder="Ej. Estudio Contable Vega" maxlength="60" />
+            </div>
+
+            <div class="summary-actions">
+              <button type="button" id="btn-whatsapp" class="btn btn-amber btn-block" disabled>
+                Enviar cotización por WhatsApp
+              </button>
+              <button type="button" id="btn-copy" class="btn btn-secondary btn-block" disabled>
+                Copiar detalle al portapapeles
+              </button>
+            </div>
+            <p id="feedback-msg" class="feedback-msg" role="status" aria-live="polite"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Beneficios -->
+    <section id="beneficios" class="section-benefits">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Operación sin fricciones</span>
+          <h2>Diseñado para compras ágiles</h2>
+        </div>
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <div class="benefit-icon">01</div>
+            <h3>Cotización Transparente</h3>
+            <p>Visualiza precios unitarios, descuentos por monto acumulado y costos de despacho antes de escribir por chat.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon">02</div>
+            <h3>Ahorro Escalonado</h3>
+            <p>Obtén 5% automático en pedidos desde $50 y 10% en abastecimientos mensuales iguales o superiores a $120.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon">03</div>
+            <h3>Orden Lista para Despacho</h3>
+            <p>El resumen exportado incluye cantidades exactas y totales verificados para acelerar la facturación.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section id="como-funciona" class="section-steps">
+      <div class="container steps-box">
+        <div>
+          <span class="section-eyebrow light">Flujo en 3 pasos</span>
+          <h2>De tu escritorio a tu puerta</h2>
+        </div>
+        <ol class="steps-list">
+          <li><strong>1. Selecciona:</strong> Marca las cantidades de papel, archivo, escritura o accesorios tech.</li>
+          <li><strong>2. Verifica:</strong> Revisa el descuento aplicado y el umbral de envío gratis en el panel lateral.</li>
+          <li><strong>3. Envía:</strong> Genera el mensaje estructurado y compártelo directo por WhatsApp.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <strong>Nexo Suministros</strong> · Oficina &amp; Estudio sin pausas
+        <p class="footer-note">Proyecto conceptual desarrollado para portafolio profesional (HTML5, CSS3 &amp; Vanilla JS).</p>
+      </div>
+      <a href="#cotizador" class="btn-link">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
