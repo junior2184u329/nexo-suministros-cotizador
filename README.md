@@ -2,7 +2,7 @@
 
 > **Nota:** Proyecto conceptual / Muestra de portafolio (Diseño UI + Desarrollo Frontend).
 
-🔗 **Demo en vivo:** `[https://junior2184u329.github.io/nexo-suministros-cotizador/]`
+🔗 **Demo en vivo:** https://junior2184u329.github.io/nexo-suministros-cotizador/
 
 ---
 
